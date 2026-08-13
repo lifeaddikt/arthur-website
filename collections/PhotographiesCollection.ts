@@ -2,6 +2,9 @@ import { CollectionConfig } from 'payload'
 
 export const PhotographiesCollection: CollectionConfig = {
   slug: 'photographies-collection',
+  access: {
+    read: () => true,
+  },
   admin: {
     useAsTitle: 'name',
   },

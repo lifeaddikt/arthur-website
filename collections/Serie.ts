@@ -2,6 +2,9 @@ import { CollectionConfig } from 'payload'
 
 export const Serie: CollectionConfig = {
   slug: 'serie',
+  access: {
+    read: () => true,
+  },
   admin: {
     useAsTitle: 'name',
   },

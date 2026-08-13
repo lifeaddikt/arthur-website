@@ -35,6 +35,8 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    // Empêche toute modification du schéma en mode dev (lecture seule pour le build Astro)
+    push: false,
     pool: {
       connectionString: process.env.DATABASE_URI || '',
     },
