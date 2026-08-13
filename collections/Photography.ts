@@ -1,4 +1,8 @@
 import { CollectionConfig } from 'payload'
+import {
+  rebuildAfterChange,
+  rebuildAfterDelete,
+} from './hooks/triggerRebuild'
 
 export const Photography: CollectionConfig = {
   slug: 'photography',
@@ -67,7 +71,8 @@ export const Photography: CollectionConfig = {
           })
         }
       }
-    }],
+    }, rebuildAfterChange],
+    afterDelete: [rebuildAfterDelete],
   },
 }
 

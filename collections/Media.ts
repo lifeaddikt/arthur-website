@@ -1,5 +1,9 @@
 import type { CollectionConfig } from 'payload'
 import { getPlaiceholder } from 'plaiceholder'
+import {
+  rebuildAfterChange,
+  rebuildAfterDelete,
+} from './hooks/triggerRebuild'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -30,17 +34,20 @@ export const Media: CollectionConfig = {
       },
     ],
     mimeTypes: ['image/*'],
+    // Masters d'archive : ce fichier n'est jamais servi tel quel au visiteur,
+    // Astro en dérive les variants au build. On garde donc de la marge.
     formatOptions: {
       format: 'webp',
       options: {
-        quality: 80,
+        quality: 92,
         effort: 6,
       },
     },
     resizeOptions: {
-      width: 1500,
-      height: 1500,
+      width: 3000,
+      height: 3000,
       fit: 'inside',
+      withoutEnlargement: true,
     },
   },
   hooks: {
@@ -52,5 +59,7 @@ export const Media: CollectionConfig = {
         }
       },
     ],
+    afterChange: [rebuildAfterChange],
+    afterDelete: [rebuildAfterDelete],
   },
 }

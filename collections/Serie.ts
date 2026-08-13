@@ -1,4 +1,8 @@
 import { CollectionConfig } from 'payload'
+import {
+  rebuildAfterChange,
+  rebuildAfterDelete,
+} from './hooks/triggerRebuild'
 
 export const Serie: CollectionConfig = {
   slug: 'serie',
@@ -23,4 +27,8 @@ export const Serie: CollectionConfig = {
       on: 'serie',
     },
   ],
+  hooks: {
+    afterChange: [rebuildAfterChange],
+    afterDelete: [rebuildAfterDelete],
+  },
 }
